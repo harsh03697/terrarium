@@ -1,6 +1,6 @@
 # Terrarium
 
-A skill for building interactive Three.js miniature worlds inside bottles, jars, globes and custom containers. Orbit the glass, fly through it and explore the same scene up close.
+A skill for Codex and Claude Code that builds interactive Three.js miniature worlds inside bottles, jars, globes and custom containers. Orbit the glass, fly through it and explore the same scene up close.
 
 ## What you can build
 
@@ -28,17 +28,50 @@ Select **Board ship** and use the arrows to visit five details. Trim the sails, 
 
 Both scenes need a WebGL 2 browser. For offline use, right-click a download link and choose **Save link as**.
 
-## Install in Codex
+## Install and use Terrarium
 
-Clone this repository into your personal skills directory. In PowerShell, run
+For local development, install Git, Node.js 22.12+ or 24, and npm. Choose your client below. The commands work in PowerShell, Bash and Zsh. They install the same skill for all your local projects. Keep the entire folder so the scripts, references and Three.js assets stay together.
 
-```powershell
-git clone https://github.com/harsh03697/terrarium.git "$HOME/.codex/skills/terrarium"
+### Codex
+
+```sh
+git clone https://github.com/harsh03697/terrarium.git "$HOME/.agents/skills/terrarium"
 ```
 
-If Terrarium is already installed, keep your local changes before updating. Open a new session and invoke the skill with a prompt or a reference image.
+Open a new Codex session in the folder where you want to build. Type `$terrarium` in the chat and add your request. You can also find it in the skills picker.
 
-> $terrarium Build a tiny fishing village inside the bottle in this photo. Set it on a sunny windowsill. Start on the water and pull back to reveal the glass.
+```text
+$terrarium Build a tiny fishing village inside the bottle in my photo. Start at the waterline, then pull back to reveal a sunlit windowsill. Deliver a standalone HTML file.
+```
+
+Attach the photo with the prompt. If you already have a working copy under `~/.codex/skills/terrarium`, keep using that copy to avoid duplicate entries.
+
+### Claude Code
+
+```sh
+git clone https://github.com/harsh03697/terrarium.git "$HOME/.claude/skills/terrarium"
+```
+
+Start `claude` in your project folder. Type `/terrarium` in the Claude Code prompt, followed by your request on the same line.
+
+```text
+/terrarium Use Azure as the starting point. Build a ship with crimson sails in a teardrop bottle at sunset. Keep the working helm and bell. Build and test the standalone HTML.
+```
+
+These steps are for local Claude Code sessions. They do not install a skill in the Claude web chat.
+
+### Project-only installation and updates
+
+For one project, run the relevant clone command from the project root with the destination below instead of the home directory path.
+
+| Client | Project destination | Invoke in chat |
+| --- | --- | --- |
+| [Codex skills](https://developers.openai.com/codex/skills/) | `.agents/skills/terrarium` | `$terrarium` |
+| [Claude Code skills](https://code.claude.com/docs/en/skills) | `.claude/skills/terrarium` | `/terrarium` |
+
+If the skill is missing, check that `SKILL.md` sits directly inside the `terrarium` folder, then restart the session. For a Git installation, save local edits first and run `git pull --ff-only` from the installed skill folder to update it.
+
+Both clients can use either starter. Ask for **Sunshoal** for a lagoon or **Azure** for an interactive ship. For a custom design, describe the container, interior, surroundings and camera movement. The agent can build the scene for you, or you can follow the manual steps below.
 
 ## Build locally
 
