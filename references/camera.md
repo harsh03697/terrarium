@@ -1,0 +1,22 @@
+# Camera movement and visual checks
+
+## One continuous view
+
+1. Establish a three-quarter or near side view close to the centerline. Leave space around the entire vessel, closure, stand and contact shadow. Keep the horizon level. Use a mildly compressed exterior perspective. Pull the camera farther back for portrait screens.
+2. Keep the room, support, shell, ground, water and landmarks in a common stationary frame. Orbit the camera through all azimuths. Never forward exterior drag to an inner rotation controller. Simulation can animate the contents independently. Pause it for registration tests.
+3. Compute the miniature eye and aim by subtracting `form.center` and dividing by `form.scale` from both room-space points. Share direction, aspect and lens. The template draws the live interior to a target through this eye. If magnifying for detail, compensate in projected screen UV and FOV. Mapping a flat scene to bottle UV makes the world slide when the viewer circles it. Restrict glass distortion to the optical pass.
+4. Move toward the same visible landmark. Ease distance logarithmically, blend the exterior lens into the interior lens, and route past the cork and support. Taper refraction and match exposure before switching to the direct render. Preserve animation phase, lens and aim on the crossing frame. In the template `zoom` reaches the inside overview at 0.61. The separate `entry` blend uses `throughGlass` at 0.615. Keep those coordinates distinct.
+5. Inside, enable yaw, overhead-to-low tilt, dolly, pan, focus, keyboard travel and touch. Keep the finite shore and opposite wall visible at low angles. Clamp near the actual hull and lift above obstacles without moving the requested target. For a full free-flight request add bounded translation and pitch independent of the orbit target. Replace lagoon collision checks for new landmarks.
+6. On exit, start at the current focus. Rise clear of obstacles, ease toward the wide view, reveal the curved horizon and thin reflective edge, then settle on the complete object in the room. Preserve the same landmarks at each scale. Allow scroll or pinch to reverse progress. Respect reduced motion. For a tour, replace the default inspection point with a meaningful location and let user input take over.
+7. For nesting use `innerWorld` and `nest` for one child. For deeper nesting track parent eye, target, zoom and simulation time per level. Transform the ray through each opening and restore the immediate parent first. Disable input for inactive levels and limit offscreen work.
+
+## Check the built file
+
+Run `node "<SKILL>/scripts/verify.mjs" "<path/to/dist/index.html>"`. An optional final argument names a fresh capture directory. Playwright or playwright-core must be resolvable from the script, current directory or build. Use `TERRARIUM_BROWSER` to select an installed Chromium executable. The script drives the default navigation, checks browser errors and captures desktop and portrait views offline. Adapt selectors in a project-local test for different controls. The original archived project has its own controls.
+
+Inspect the frames and test motion. Automated screenshots alone cannot confirm registration.
+
+- Freeze time with Space. Check front, neck, back and heel. The cork, contact curve and landmark must stay fixed relative to each other in 3D. If the sea slides, inspect the camera transform, crop and UV mapping. If the room rotates with the object, remove camera parenting or input-driven group rotation.
+- Scrub slowly in both directions and interrupt a flight. Watch for ghosted horizons, a one-frame exposure jump, clipping, repeated landmarks, stretched reflections, sudden recentering or an unexplained change of scale. Compare frames immediately on both sides of the handoff.
+- At high and low tilt approach both ends and the side. Check the wall profile, exposed water or soil section, shoreline and passing clearance. Verify right drag, WASD, V, double-click, pinch, wheel, Escape, R and H as applicable. Exercise any child world, import or requested reveal separately.
+- Resize to desktop and narrow portrait. Confirm readable controls, no clipped vessel, no unexpected panels, no external requests, no WebGL errors and reasonable frame pacing. Keep pixel count bounded, dispose replaced assets and refresh cached room imagery whenever its content changes. The stock renderer needs WebGL 2 and floating-point color buffers.

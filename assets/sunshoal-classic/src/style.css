@@ -1,0 +1,116 @@
+* { box-sizing: border-box }
+html, body, #lagoon { width: 100%; height: 100%; margin: 0; overflow: hidden }
+body { background: #06425c; color: #effff8; font: 15px/1.55 system-ui, sans-serif }
+body > p { margin: 38vh auto; max-width: 36em; padding: 24px }
+canvas { display: block; touch-action: none; cursor: grab }
+canvas:active { cursor: grabbing }
+#loading {
+  position: fixed; inset: 0; z-index: 25; display: grid; place-content: center;
+  font: italic 34px Georgia,serif; color: #fcf8e8; background: #082f34;
+}
+#navigation {
+  position: fixed; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; padding: 6px 8px; gap: 5px; border-radius: 28px;
+  color: #fffdf4; background: #08292cc9; border: 1px solid #e2ffef57; backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px #041d2438; user-select: none; max-width: 96vw;
+}
+#navigation[hidden] { display: none }
+#navigation button {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: inherit;
+  background: transparent; border: none; height: 35px; width: 35px; padding: 0; border-radius: 19px;
+  font: 550 13px system-ui,sans-serif; cursor: pointer; touch-action: manipulation;
+}
+#navigation button:hover:not(:disabled){ background: #ffffff1f }
+#navigation button:disabled { opacity: .41; cursor: default }
+#navigation svg { width: 18px; height: 18px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-width: 1.8 }
+#navigation #visit { width: 144px; gap: 8px }
+#navigation .divider { height: 19px; border-left: 1px solid #fff4; margin-inline: 4px }
+#zoom {
+  --pct: 0%; appearance: none; width: min(124px,24vw); min-width: 35px; height: 30px;
+  cursor: pointer; margin: 0; touch-action: none;
+  background: linear-gradient(to right,#b8f5dd var(--pct),#ffffff52 var(--pct)) center/100% 3px no-repeat;
+}
+#zoom::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #fffefa; box-shadow: 0 1px 3px #0027 }
+#zoom::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: #fffefa }
+@media(max-width: 420px) {
+  #navigation { gap: 2px; bottom: max(16px,env(safe-area-inset-bottom)) }
+  #navigation #visit { width: 133px }
+}
+@media(max-height: 530px) {
+  #navigation { bottom: 8px; padding: 2px 6px }
+  body .lil-gui.root { top: 8px; right: 8px }
+}
+body .lil-gui.root {
+  --background-color: #03292ed9;
+  --text-color: #ecfff7;
+  --title-background-color: transparent;
+  --title-text-color: #f4fff9;
+  --widget-color: #d2ffec26;
+  --hover-color: #adffec3a;
+  --focus-color: #adffec4a;
+  --number-color: #a3f6dd;
+  --string-color: #e2fcea;
+  --name-width: 46%;
+  --widget-height: 25px;
+  --spacing: 7px;
+  --padding: 12px;
+  --font-size: 12px;
+  --input-font-size: 12px;
+  --font-family: system-ui, sans-serif;
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  max-width: calc(100vw - 36px);
+  border: 1px solid #d9fff657;
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(13px);
+  box-shadow: 0 3px 16px #06252524;
+}
+body .lil-gui.root.closed { width: auto; border-radius: 24px; --background-color: #042833a3 }
+body .lil-gui.root > .title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: .01em;
+}
+body .lil-gui.root > .title::before {
+  content: "";
+  background: center / 17px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23effff8' stroke-linecap='round' stroke-width='1.6'%3E%3Cpath d='M2 6h3m4 0h9M2 14h9m4 0h3'/%3E%3Ccircle cx='7' cy='6' r='2'/%3E%3Ccircle cx='13' cy='14' r='2'/%3E%3C/svg%3E");
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+body .lil-gui.root > .title::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(225deg);
+  margin: 3px 1px 0 auto;
+}
+body .lil-gui.root.closed > .title::after { transform: rotate(45deg); margin: -4px 1px 0 4px }
+body .lil-gui.root > .children { padding: 0 3px 7px }
+body .lil-gui .controller .slider, body .lil-gui .controller input, body .lil-gui .controller button {
+  border-radius: 5px;
+}
+
+#navigation #tilt { width: 112px; gap: 7px; background: #ffffff14 }
+#navigation #tilt:hover { background: #ffffff2a }
+#navigation #tilt[hidden] { display:none }
+#navigation #tilt svg { stroke-width:1.66 }
+@media(max-width:535px){
+  #navigation #tilt { width:36px }
+  #navigation #tiltLabel { display:none }
+  #navigation #zoom { width: min(102px,19vw) }
+}
+@media(max-width:375px){
+  #navigation #visit { width:119px; gap:4px }
+  #navigation .divider { margin-inline:1px }
+  #navigation #zoom { width:16vw }
+}

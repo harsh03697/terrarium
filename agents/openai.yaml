@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terrarium"
+  short_description: "Build interactive Three.js worlds inside containers"
+  default_prompt: "Use $terrarium to build a miniature world inside a vessel with a continuous, explorable camera."
