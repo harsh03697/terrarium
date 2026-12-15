@@ -1,12 +1,20 @@
-# Terrarium
+# <img src="previews/mark.svg" width="38" alt=""> Terrarium
 
-A skill for Codex and Claude Code that builds interactive Three.js miniature worlds inside bottles, jars, globes and custom containers. Orbit the glass, fly through it and explore the same scene up close.
+**Build tiny 3D worlds you can step inside.** Give Codex or Claude Code a prompt, a reference photo, or an existing Three.js scene. Terrarium helps turn it into a single interactive HTML file.
+
+[**Play the demos**](https://harsh03697.github.io/terrarium/) · [Install for Codex](#codex) · [Install for Claude Code](#claude-code)
+
+[![The camera pulls out from a lagoon to reveal a bottle, then enters a model ship by a harbor window.](previews/terrarium.webp)](https://harsh03697.github.io/terrarium/)
+
+**Try this prompt** after installing the skill.
+
+> Build a night market inside a glass lantern. Start between the stalls, follow the fireflies up past the rooftops, then pull back to reveal the lantern on a rainy balcony.
 
 ## What you can build
 
-[Open the gallery](https://harsh03697.github.io/terrarium/) or click any preview to explore in your browser. The left image opens the bottle view. The right image takes you inside.
+Choose a preview to start outside or jump straight into the scene. Both demos run in your browser.
 
-### Sunshoal · A lagoon in a bottle
+### Sunshoal Â· A lagoon in a bottle
 
 | On the windowsill | Inside the lagoon |
 | --- | --- |
@@ -14,9 +22,9 @@ A skill for Codex and Claude Code that builds interactive Three.js miniature wor
 
 Fly through the glass and explore the waterline. Press **V** to change elevation and **Escape** to pull back to the windowsill.
 
-[Play Sunshoal online](https://harsh03697.github.io/terrarium/sunshoal/) · [Download Sunshoal HTML](https://raw.githubusercontent.com/harsh03697/terrarium/main/assets/sunshoal-classic/Sunshoal-Terrarium.html) · [Browse source](assets/sunshoal-classic)
+[Play Sunshoal online](https://harsh03697.github.io/terrarium/sunshoal/) Â· [Download Sunshoal HTML](https://raw.githubusercontent.com/harsh03697/terrarium/main/assets/sunshoal-classic/Sunshoal-Terrarium.html) Â· [Browse source](assets/sunshoal-classic)
 
-### Azure · A three-masted ship in a bottle
+### Azure Â· A three-masted ship in a bottle
 
 | By the harbor window | Aboard the ship |
 | --- | --- |
@@ -24,7 +32,7 @@ Fly through the glass and explore the waterline. Press **V** to change elevation
 
 Select **Board ship** and use the arrows to visit five details. Trim the sails, turn the wheel, ring the bell, open the cargo hatch and look up the rigging.
 
-[Play Azure online](https://harsh03697.github.io/terrarium/azure/) · [Download Azure HTML](https://raw.githubusercontent.com/harsh03697/terrarium/main/assets/azure/Azure.html) · [Browse source](assets/azure)
+[Play Azure online](https://harsh03697.github.io/terrarium/azure/) Â· [Download Azure HTML](https://raw.githubusercontent.com/harsh03697/terrarium/main/assets/azure/Azure.html) Â· [Browse source](assets/azure)
 
 Both scenes need a WebGL 2 browser. For offline use, right-click a download link and choose **Save link as**.
 
@@ -86,7 +94,7 @@ npm run build
 
 Open `dist/index.html` in a WebGL 2 browser with floating-point color buffer support. The built scene runs offline. Drag to orbit, scroll or pinch to enter, then right-drag or use WASD to move. Escape returns to the exterior.
 
-[Skill instructions](SKILL.md) · [Scene settings](references/recipes.md) · [Reference fitting](references/vessels.md) · [Camera checks](references/camera.md)
+[Skill instructions](SKILL.md) Â· [Scene settings](references/recipes.md) Â· [Reference fitting](references/vessels.md) Â· [Camera checks](references/camera.md)
 
 To start from either featured project, run one of these commands from the repository root. Each copy includes the standalone HTML file and its source.
 
@@ -96,3 +104,8 @@ node scripts/create.mjs ../my-lagoon --classic
 ```
 
 After changing the source, run `npm ci` and `npm run build` in the new directory. Open the rebuilt `dist/index.html` to see the changes.
+
+
+## License
+
+Terrarium is available under the [MIT License](LICENSE). The bundled builds retain their original Three.js and lil-gui notices.
