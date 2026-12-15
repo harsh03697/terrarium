@@ -24,12 +24,15 @@ node "<SKILL>/scripts/create.mjs" "./my-world"
 
 For a tailored starting point, supply `--recipe path/to/scene.json` and optionally `--glb path/to/interior.glb`. See [recipe examples](references/recipes.md). Prepare these inputs yourself. The user can give instructions in ordinary language. For an exact copy of the original Sunshoal project only, use `--classic` alone. Keep the original in `assets/sunshoal-classic` unchanged.
 
+For a ship in a bottle or a miniature with interactive parts, use `node "<SKILL>/scripts/create.mjs" "./my-ship" --azure`. This copies [Azure](assets/azure/) with its harbor setting, working ship and standalone HTML. Use this flag alone. Follow [the Azure guide](references/components.md#azure) for customization and verification.
+
 Work in the generated copy. Use the reusable code in `assets/world` as a starting point. Write new geometry, shaders, lighting, animation and room details wherever the request goes beyond the examples. Replace unrelated default motifs, camera targets, collisions, titles and labels. Match the brief from outside and from inside. Do not settle for a recolor when the subject or art style changes.
 
 ```sh
 cd my-world
 npm ci
 npm run build
+# Only for the default world template
 node "<SKILL>/scripts/verify.mjs" "dist/index.html"
 ```
 

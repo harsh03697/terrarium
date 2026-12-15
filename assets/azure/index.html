@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Azure • Ship in a bottle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 34% 39%,#fffdf8,#e8e4db 56%,#c6bfb4);color:#182f3a;font:14px Arial,sans-serif;overflow:hidden;height:100dvh}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header{position:fixed;left:4%;top:5%;pointer-events:none}small{letter-spacing:3px;font-size:10px;font-weight:600;text-transform:uppercase}h1{font:italic 66px/1 Georgia;margin:8px 0 14px;letter-spacing:-3px}header:after{content:"";display:block;width:44px;height:1px;background:#9c7342}button{border:0;font:inherit;cursor:pointer;background:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:32px;min-width:40px;height:40px;transition:.2s}button:hover{background:#9eabb448}button:focus-visible{outline:2px solid #b58750}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}nav{padding:6px;display:flex;align-items:center;gap:3px;background:#142c37;color:#fbf6ea;box-shadow:0 6px 20px #13283227;border-radius:40px}#dock{position:fixed;bottom:max(3.5%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}#tip{font-size:12px;letter-spacing:.3px;margin:0 auto 15px;color:#354752}#board,#act{background:#f7edda;color:#17333e;padding:0 19px;font-weight:bold;font-size:13px}#board:hover,#act:hover{background:#fff}#full{position:fixed;right:4%;top:5%;border:1px solid #1a373942}#info{position:fixed;bottom:4%;left:4%;background:#132d39f5;border-radius:18px;color:white;padding:20px;width:290px;box-shadow:0 8px 32px #08172224}#info small{color:#e4bd82}h2{font:29px Georgia;margin:9px 0}p{line-height:1.5;color:#dee4e3;margin:7px 0 15px;font-size:13px}#next,#prev{border:1px solid #ffffff40;float:right;margin-left:4px}#name{position:fixed;background:#142c37;color:white;border-radius:6px;padding:7px 12px;pointer-events:none;font-size:12px}body.close header,body.close #tip,[hidden]{display:none!important}body.close #full{background:#fff9}#wind.on{color:#ffcf86;background:#ffffff15}body.close #dock{left:auto;right:4%;transform:none}
+@media(max-width:800px){header{top:3%}h1{font-size:43px}small{font-size:9px}#full{top:3%}#tip{font-size:11px}body.close #dock{right:auto;left:50%;transform:translateX(-50%)}#info{bottom:calc(4% + 62px);width:min(92%,370px);padding:14px}h2{font-size:23px;margin:4px 0}p{margin-bottom:10px}#board{padding:0 12px}nav{gap:0}}
+@media(max-height:550px){header,#tip{display:none}#info{bottom:auto;top:8px;padding:10px;width:242px}#info p{display:none}h2{font-size:20px}}
+header{text-shadow:0 1px 8px #fffbe9}body:before{content:"";position:fixed;pointer-events:none;inset:0;background:radial-gradient(ellipse 325px 230px at 6% 5%,#fff9e9c7,transparent)}#tip{color:#fffbee;text-shadow:0 1px 3px #211208,0 0 8px #321b0f;font-weight:500}#full{background:#fff9}</style></head><body><header><small>Ship in a bottle</small><h1>Azure</h1></header>
+<button id="full" title="Fullscreen"></button>
+<div id="dock"><div id="tip">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Tap the ship to explore</div><nav><button id="home" title="Reset view"></button><button id="minus" title="Zoom out"></button><button id="plus" title="Zoom in"></button><button id="board">Board ship</button><button id="wind" title="Toggle wind"></button></nav></div>
+<section id="info" hidden><small id="count"></small><h2></h2><p></p><button id="act"></button><button id="next" title="Next detail"></button><button id="prev" title="Previous detail"></button></section><div id="name" hidden></div><script type=module src="/app.js"></script></body></html>
+
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->

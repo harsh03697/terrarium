@@ -2,6 +2,30 @@
 
 A skill for building interactive Three.js miniature worlds inside bottles, jars, globes and custom containers. Orbit the glass, fly through it and explore the same scene up close.
 
+## What you can build
+
+### Sunshoal · A lagoon in a bottle
+
+| On the windowsill | Inside the lagoon |
+| --- | --- |
+| ![Horizontal corked bottle on walnut supports in morning light](previews/sunshoal.jpg) | ![The same lagoon seen from above its rowboat, islands and lily pads](previews/sunshoal-lagoon.jpg) |
+
+Fly through the glass and explore the waterline. Press **V** to change elevation and **Escape** to pull back to the windowsill.
+
+[Download Sunshoal HTML](https://raw.githubusercontent.com/harsh03697/terrarium/main/assets/sunshoal-classic/Sunshoal-Terrarium.html) · [Browse source](assets/sunshoal-classic)
+
+### Azure · A three-masted ship in a bottle
+
+| By the harbor window | Aboard the ship |
+| --- | --- |
+| ![Blue-sailed ship inside a teardrop bottle with a braided rope base](previews/azure.jpg) | ![Close view of the curved sails, rigging and planked hull](previews/azure-deck.jpg) |
+
+Select **Board ship** and use the arrows to visit five details. Trim the sails, turn the wheel, ring the bell, open the cargo hatch and look up the rigging.
+
+[Download Azure HTML](https://raw.githubusercontent.com/harsh03697/terrarium/main/assets/azure/Azure.html) · [Browse source](assets/azure)
+
+Save either HTML file locally and open it in a WebGL 2 browser. If your browser shows the source, use **Save link as**. Both scenes run offline.
+
 ## Install in Codex
 
 Clone this repository into your personal skills directory. In PowerShell, run
@@ -29,4 +53,11 @@ Open `dist/index.html` in a WebGL 2 browser with floating-point color buffer sup
 
 [Skill instructions](SKILL.md) · [Scene settings](references/recipes.md) · [Reference fitting](references/vessels.md) · [Camera checks](references/camera.md)
 
-The original Sunshoal project is preserved in `assets/sunshoal-classic`. The reusable template lives in `assets/world`. Third-party notices are included in the respective HTML files.
+To start from either featured project, run one of these commands from the repository root. Each copy includes the standalone HTML file and its source.
+
+```sh
+node scripts/create.mjs ../my-ship --azure
+node scripts/create.mjs ../my-lagoon --classic
+```
+
+After changing the source, run `npm ci` and `npm run build` in the new directory. Open the rebuilt `dist/index.html` to see the changes.

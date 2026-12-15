@@ -31,3 +31,13 @@ Paths below are relative to the generated `src` folder.
 Make the exterior a specific place. Set the key light, surface texture, window or sky, contact shadows, distant detail and room depth to fit the brief. For quiet morning light use a bright soft window, broad reflection bands, restrained rim glints, transparent glass centers and a grounded shadow. Make the miniature legible at thumbnail scale with a strong landmark, layered foreground and negative space.
 
 The room can be photographic while the vessel is handmade and the world is illustrative. Apply each treatment at its own render stage. Preserve the inner palette, geometry and shading across the glass with only optical attenuation. For realism add plausible scale cues, roughness variation, subtle caustics and inertial motion. For stylization simplify silhouettes, control value grouping and match texture density. Replace materials, assets and rendering techniques as needed. Remove all unused story elements and revise viewer-facing text to match the new subject.
+
+## Azure
+
+Use `--azure` to start from the teardrop bottle and three-masted ship. Open `Azure.html` for the preserved build. Work in the generated copy and rebuild after changes.
+
+- In `app.js`, adjust the lathe profile, liner, rope and turned base together. Fit the entire rig, including the bowsprit and pennants, within the inner radius at each height.
+- Use `hull`, `sail`, `jib` and `masts` to shape the vessel. Keep animated parts in separate groups outside the static mesh batches. Reuse the same ship in the exterior and deck views.
+- Keep `detail`, `pick`, `visit`, `panel` and `action` aligned. For each new subject choose a visible camera target, a close-up angle, hit area and an action. Update labels, keyboard navigation, part counts and collision limits together.
+- Customize the harbor, shelves and tabletop in `harbor.js`. The distant decor is painted on room surfaces. Use geometry for any props requiring close inspection.
+- Check the rebuilt HTML offline. Orbit around the bottle, board, cycle through all five views, trim the sails, drag the helm, sound the bell, open and close the hatch, look aloft, toggle wind and return home. Test portrait framing too. Azure uses its own controls and the lagoon verifier does not apply.
